@@ -117,7 +117,6 @@
       z-index: 0;
     }
 
-    /* warm layered overlays for readability and mood */
     .hero-overlay {
       position: absolute;
       inset: 0;
@@ -145,19 +144,787 @@
     }
 
     .hero-title {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(4rem, 14vw, 12rem);
-      font-weight: 400;
-      line-height: 0.95;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(3rem, 10vw, 9rem);
+      font-weight: 700;
+      line-height: 1;
       color: var(--warm-white);
       margin-bottom: 4px;
       position: relative;
       z-index: 2;
       text-shadow: 0 4px 40px rgba(74,44,26,0.6), 0 2px 0 rgba(0,0,0,0.2);
       max-width: 100%;
+      letter-spacing: -0.01em;
     }
 
-    .hero-title .title-and {
+    .hero-title .title-amp {
       display: block;
-      font-size: clamp(2.8rem, 10vw, 8rem);
-      color: var(--gold
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 8vw, 7rem);
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1.1;
+      text-shadow: 0 2px 20px rgba(74,44,26,0.5);
+    }
+
+    .hero-title .title-flour {
+      display: block;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(2.2rem, 8vw, 8rem);
+      color: var(--latte);
+      text-shadow: 0 4px 40px rgba(74,44,26,0.6);
+    }
+
+    .hero-sub {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+      color: rgba(253, 248, 241, 0.78);
+      margin-top: 24px;
+      max-width: 420px;
+      line-height: 1.7;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-primary {
+      padding: 13px 32px;
+      border-radius: 999px;
+      background: var(--caramel);
+      color: var(--warm-white);
+      font-family: 'Lora', serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+
+    .btn-ghost {
+      padding: 13px 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(253,248,241,0.45);
+      color: var(--warm-white);
+      font-family: 'Lora', serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost:hover { background: rgba(253,248,241,0.1); border-color: rgba(253,248,241,0.7); }
+
+    /* ── SCENT STRIP ── */
+    .scent-strip {
+      background: var(--espresso);
+      color: var(--latte);
+      padding: 13px 0;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .strip-inner {
+      display: flex;
+      gap: 0;
+      animation: ticker 28s linear infinite;
+      white-space: nowrap;
+      width: max-content;
+    }
+
+    .strip-inner span {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1rem;
+      padding: 0 32px;
+      opacity: 0.85;
+    }
+
+    .strip-inner span.dot {
+      color: var(--gold);
+      font-size: 0.6rem;
+      opacity: 0.5;
+      padding: 0 8px;
+      vertical-align: middle;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── MENU SECTION ── */
+    .menu-section {
+      padding: 90px 6%;
+      background: var(--warm-white);
+      width: 100%;
+    }
+
+    .section-label {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+      color: var(--rose);
+      text-align: center;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 600;
+      text-align: center;
+      color: var(--espresso);
+      margin-bottom: 14px;
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 56px;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      width: clamp(40px, 8vw, 80px);
+      height: 1px;
+      background: var(--latte);
+      opacity: 0.5;
+    }
+
+    .section-divider .ornament {
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .menu-card {
+      background: var(--cream);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(200,169,126,0.2);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(74,44,26,0.13);
+    }
+
+    .menu-card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .menu-card-body {
+      padding: 22px 22px 26px;
+    }
+
+    .menu-tag {
+      font-family: 'Lora', serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--rose);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .menu-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--espresso);
+      margin-bottom: 8px;
+    }
+
+    .menu-card-desc {
+      font-family: 'Lora', serif;
+      font-size: 0.85rem;
+      color: var(--caramel);
+      line-height: 1.65;
+      font-style: italic;
+    }
+
+    .menu-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(200,169,126,0.2);
+    }
+
+    .menu-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--caramel);
+      font-weight: 600;
+    }
+
+    .menu-add {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--espresso);
+      color: var(--warm-white);
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .menu-add:hover { background: var(--caramel); transform: scale(1.1); }
+
+    /* ── ATMOSPHERE / ABOUT ── */
+    .atmosphere {
+      padding: 90px 6%;
+      background: var(--parchment);
+      width: 100%;
+    }
+
+    .atmo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      max-width: 1000px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .atmo-text .section-label { text-align: left; }
+    .atmo-text .section-title { text-align: left; font-size: clamp(1.6rem, 3.5vw, 2.6rem); }
+
+    .atmo-body {
+      font-family: 'Lora', serif;
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: var(--espresso);
+      opacity: 0.85;
+      margin-top: 20px;
+    }
+
+    .atmo-body p + p { margin-top: 14px; }
+
+    .atmo-signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: var(--caramel);
+      margin-top: 28px;
+    }
+
+    .atmo-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .atmo-img {
+      width: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .atmo-img:nth-child(1) { height: 200px; }
+    .atmo-img:nth-child(2) { height: 140px; margin-top: 40px; }
+    .atmo-img:nth-child(3) { height: 140px; }
+    .atmo-img:nth-child(4) { height: 200px; margin-top: -40px; }
+
+    /* ── SPECIALS BADGE SECTION ── */
+    .specials-section {
+      padding: 80px 6%;
+      background: var(--espresso);
+      width: 100%;
+      text-align: center;
+    }
+
+    .specials-section .section-label { color: var(--dusty-rose); }
+    .specials-section .section-title { color: var(--warm-white); }
+    .specials-section .section-divider::before,
+    .specials-section .section-divider::after { background: var(--latte); opacity: 0.3; }
+
+    .specials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .special-item {
+      padding: 32px 20px;
+      border: 1px solid rgba(200,169,126,0.2);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .special-item:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-4px);
+    }
+
+    .special-icon { font-size: 2.2rem; margin-bottom: 14px; display: block; }
+
+    .special-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--latte);
+      margin-bottom: 8px;
+    }
+
+    .special-note {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 0.82rem;
+      color: rgba(200,169,126,0.6);
+      line-height: 1.5;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 90px 6%;
+      background: var(--blush);
+      width: 100%;
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .testi-card {
+      background: var(--warm-white);
+      border-radius: 16px;
+      padding: 30px 26px;
+      position: relative;
+    }
+
+    .testi-quote {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+      color: var(--dusty-rose);
+      line-height: 0.5;
+      margin-bottom: 16px;
+      display: block;
+      opacity: 0.6;
+    }
+
+    .testi-text {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 0.93rem;
+      line-height: 1.75;
+      color: var(--espresso);
+      opacity: 0.85;
+    }
+
+    .testi-author {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1rem;
+      color: var(--rose);
+      margin-top: 18px;
+      display: block;
+    }
+
+    .testi-stars {
+      color: var(--gold);
+      font-size: 0.75rem;
+      margin-top: 4px;
+      display: block;
+      letter-spacing: 2px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark-roast);
+      color: var(--latte);
+      padding: 60px 6% 30px;
+      width: 100%;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap: 40px;
+      max-width: 1000px;
+      margin: 0 auto 48px;
+    }
+
+    .footer-logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: var(--warm-white);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .footer-tagline {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--latte);
+      opacity: 0.7;
+      line-height: 1.7;
+    }
+
+    .footer-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      color: var(--warm-white);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-list li {
+      font-family: 'Lora', serif;
+      font-size: 0.85rem;
+      color: var(--latte);
+      opacity: 0.7;
+      line-height: 1.5;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 28px;
+      border-top: 1px solid rgba(200,169,126,0.15);
+      font-family: 'Lora', serif;
+      font-size: 0.78rem;
+      color: var(--latte);
+      opacity: 0.45;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+
+      .atmo-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .atmo-text .section-label,
+      .atmo-text .section-title { text-align: center; }
+
+      .atmo-signature { text-align: center; }
+
+      .atmo-images {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .atmo-img:nth-child(2) { margin-top: 0; }
+      .atmo-img:nth-child(4) { margin-top: 0; }
+
+      .hero-title { font-size: clamp(2.8rem, 14vw, 5rem); }
+    }
+
+    @media (max-width: 480px) {
+      nav { padding: 14px 4%; }
+      .menu-section, .atmosphere, .specials-section, .testimonials { padding: 60px 4%; }
+      footer { padding: 48px 4% 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Ember & Flour</a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#specials">Specials</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a href="#menu" class="nav-cta">Order Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img
+      class="hero-image"
+      src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1600&q=80&fit=crop&crop=center"
+      alt="Golden pastries fresh from the oven"
+    />
+    <div class="hero-overlay"></div>
+
+    <p class="hero-kicker">est. 2019 · baked with love every morning</p>
+
+    <h1 class="hero-title">
+      Ember
+      <span class="title-amp">&amp; Flour</span>
+    </h1>
+
+    <p class="hero-sub">
+      Where the oven never cools, the coffee is always fresh, and every bite
+      tastes like a slow Sunday morning.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">See Today's Menu</a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+  </section>
+
+  <!-- SCENT STRIP -->
+  <div class="scent-strip" aria-hidden="true">
+    <div class="strip-inner">
+      <span>Fresh Cinnamon Rolls</span><span class="dot">✦</span>
+      <span>Brown Butter Croissants</span><span class="dot">✦</span>
+      <span>Cardamom Morning Buns</span><span class="dot">✦</span>
+      <span>Honey Lavender Scones</span><span class="dot">✦</span>
+      <span>Sourdough Boules</span><span class="dot">✦</span>
+      <span>Dark Chocolate Babka</span><span class="dot">✦</span>
+      <span>Almond Croissants</span><span class="dot">✦</span>
+      <span>Maple Pecan Tarts</span><span class="dot">✦</span>
+      <span>Fresh Cinnamon Rolls</span><span class="dot">✦</span>
+      <span>Brown Butter Croissants</span><span class="dot">✦</span>
+      <span>Cardamom Morning Buns</span><span class="dot">✦</span>
+      <span>Honey Lavender Scones</span><span class="dot">✦</span>
+      <span>Sourdough Boules</span><span class="dot">✦</span>
+      <span>Dark Chocolate Babka</span><span class="dot">✦</span>
+      <span>Almond Croissants</span><span class="dot">✦</span>
+      <span>Maple Pecan Tarts</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+    <p class="section-label">freshly baked each morning</p>
+    <h2 class="section-title">Today's Offerings</h2>
+    <div class="section-divider"><span class="ornament">✦</span></div>
+
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <img class="menu-card-img"
+          src="https://images.unsplash.com/photo-1549931319-a545dcf3bc7b?w=600&q=80&fit=crop"
+          alt="Cinnamon Roll" />
+        <div class="menu-card-body">
+          <span class="menu-tag">Morning Star</span>
+          <div class="menu-card-name">Classic Cinnamon Roll</div>
+          <div class="menu-card-desc">Pillowy soft, glazed with browned butter cream cheese, dusted with raw cane sugar.</div>
+          <div class="menu-card-footer">
+            <span class="menu-price">$5.50</span>
+            <button class="menu-add">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img class="menu-card-img"
+          src="https://images.unsplash.com/photo-1612833609041-c2cd16255d33?w=600&q=80&fit=crop"
+          alt="Almond Croissant" />
+        <div class="menu-card-body">
+          <span class="menu-tag">Bakery Classic</span>
+          <div class="menu-card-name">Almond Croissant</div>
+          <div class="menu-card-desc">Double-baked with almond frangipane, layered flakey butter pastry, toasted sliced almonds.</div>
+          <div class="menu-card-footer">
+            <span class="menu-price">$6.25</span>
+            <button class="menu-add">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img class="menu-card-img"
+          src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80&fit=crop"
+          alt="Chocolate Babka" />
+        <div class="menu-card-body">
+          <span class="menu-tag">Weekend Special</span>
+          <div class="menu-card-name">Dark Chocolate Babka</div>
+          <div class="menu-card-desc">Braided brioche swirled with 72% dark chocolate, finished with a golden honey glaze.</div>
+          <div class="menu-card-footer">
+            <span class="menu-price">$8.00</span>
+            <button class="menu-add">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img class="menu-card-img"
+          src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=80&fit=crop"
+          alt="Lavender Scone" />
+        <div class="menu-card-body">
+          <span class="menu-tag">House Favourite</span>
+          <div class="menu-card-name">Honey Lavender Scone</div>
+          <div class="menu-card-desc">Tender crumb, floral lavender, local honey drizzle and a pinch of sea salt on top.</div>
+          <div class="menu-card-footer">
+            <span class="menu-price">$4.75</span>
+            <button class="menu-add">+</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ATMOSPHERE / ABOUT -->
+  <section class="atmosphere" id="about">
+    <div class="atmo-grid">
+      <div class="atmo-text">
+        <p class="section-label">a little about us</p>
+        <h2 class="section-title">Baked Slow, Served with Soul</h2>
+        <div class="atmo-body">
+          <p>We wake before dawn so you don't have to. Every loaf, every laminated dough, every hand-rolled cinnamon bun is made with the same care your grandmother put into Sunday breakfast.</p>
+          <p>Ember & Flour started as a tiny home kitchen and a farmers market table. Now we have a proper oven — but the same recipes, the same flour, the same love.</p>
+          <p>Come in from the rain. There's a warm seat and something that just came out of the oven.</p>
+        </div>
+        <div class="atmo-signature">— Clara & the team</div>
+      </div>
+      <div class="atmo-images">
+        <img class="atmo-img"
+          src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=400&q=80&fit=crop"
+          alt="Baking bread" />
+        <img class="atmo-img"
+          src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&q=80&fit=crop"
+          alt="Bread loaves" />
+        <img class="atmo-img"
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80&fit=crop"
+          alt="Coffee and pastry" />
+        <img class="atmo-img"
+          src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&q=80&fit=crop"
+          alt="Pastry close up" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALS -->
+  <section class="specials-section" id="specials">
+    <p class="section-label">rotating each week</p>
+    <h2 class="section-title">This Week's Specials</h2>
+    <div class="section-divider"><span class="ornament" style="color:var(--dusty-rose);">✦</span></div>
+
+    <div class="specials-grid">
+      <div class="special-item">
+        <span class="special-icon">🥐</span>
+        <div class="special-name">Brown Butter Kouign-Amann</div>
+        <div class="special-note">Caramelised edges, flaky heart, sea salt finish</div>
+      </div>
+      <div class="special-item">
+        <span class="special-icon">🫐</span>
+        <div class="special-name">Blueberry Cardamom Danish</div>
+        <div class="special-note">Cream cheese base, wild blueberry compote</div>
+      </div>
+      <div class="special-item">
+        <span class="special-icon">🍂</span>
+        <div class="special-name">Maple Pecan Morning Bun</div>
+        <div class="special-note">Sticky, warm, rolled in cinnamon sugar</div>
+      </div>
+      <div class="special-item">
+        <span class="special-icon">🌹</span>
+        <div class="special-name">Rose & Pistachio Tart</div>
+        <div class="special-note">Buttery shell, rosewater custard, crushed pistachios</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <p class="section-label">from our regulars</p>
+    <h2 class="section-title">What They're Saying</h2>
+    <div class="section-divider"><span class="ornament">✦</span></div>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <span class="testi-quote">"</span>
+        <p class="testi-text">The cinnamon rolls here made me emotional. I don't know how else to put it. It tasted like being eight years old again.</p>
+        <span class="testi-author">— Margot L.</span>
+        <span class="testi-stars">★★★★★</span>
+      </div>
+      <div class="testi-card">
+        <span class="testi-quote">"</span>
+        <p class="testi-text">I've tried every bakery in this city. Ember & Flour is not just the best — it's the only one that feels like it was made for me personally.</p>
+        <span class="testi-author">— James K.</span>
+        <span class="testi-stars">★★★★★</span>
+      </div>
+      <div class="testi-card">
+        <span class="testi-quote">"</span>
+        <p class="testi-text">On rainy days I walk here on purpose. The smell alone before you even open the door is worth the trip.</p>
+        <span class="testi-author">— Nadia T.</span>
+        <span class="testi-stars">★★★★★</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="visit">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-logo">Ember & Flour</span>
+        <p class="footer-tagline">Baked with intention, served with warmth. Open every morning until we sell out.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Hours</div>
+        <ul class="footer-list">
+          <li>Tuesday – Friday · 7am – 2pm</li>
+          <li>Saturday – Sunday · 7am – 3pm</li>
+          <li>Monday · Closed (we rest too)</li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Find Us</div>
+        <ul class="footer-list">
+          <li>42 Hearthstone Lane</li>
+          <li>The Old Flour District</li>
+          <li>hello@emberandflour.com</li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Follow Along</div>
+        <ul class="footer-list">
+          <li>@emberandflour</li>
+          <li>Instagram · TikTok</li>
+          <li>#freshbakeddaily</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2024 Ember & Flour · All loaves made with love · No day-old pastries, ever.
+    </div>
+  </footer>
+
+</body>
+</html>
