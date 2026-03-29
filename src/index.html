@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ember & Flour — Fresh Baked Daily</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:       #faf3e8;
+      --parchment:   #f2e6d0;
+      --warm-white:  #fdf8f1;
+      --latte:       #c8a97e;
+      --caramel:     #a8723a;
+      --espresso:    #4a2c1a;
+      --dark-roast:  #2e1a0e;
+      --rose:        #c9848a;
+      --dusty-rose:  #d9a5a9;
+      --blush:       #f0d5d7;
+      --sage:        #8a9e8c;
+      --gold:        #d4a047;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background-color: var(--cream);
+      color: var(--espresso);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 16px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(250, 243, 232, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200, 169, 126, 0.25);
+      width: 100%;
+    }
+
+    .nav-logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--caramel);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Lora', serif;
+      font-size: 0.82rem;
+      color: var(--espresso);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover { opacity: 1; color: var(--caramel); }
+
+    .nav-cta {
+      font-family: 'Lora', serif;
+      font-size: 0.82rem;
+      padding: 9px 20px;
+      border-radius: 999px;
+      background: var(--caramel);
+      color: var(--warm-white);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover { background: var(--espresso); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 6% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
+      z-index: 0;
+    }
+
+    /* warm layered overlays for readability and mood */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(to bottom,
+          rgba(30, 14, 4, 0.38) 0%,
+          rgba(74, 44, 26, 0.22) 40%,
+          rgba(74, 44, 26, 0.55) 75%,
+          rgba(30, 14, 4, 0.82) 100%
+        ),
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(212,160,71,0.18) 0%, transparent 70%);
+    }
+
+    .hero-kicker {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(0.95rem, 2vw, 1.25rem);
+      color: var(--dusty-rose);
+      margin-bottom: 16px;
+      letter-spacing: 0.04em;
+      opacity: 0.95;
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+    }
+
+    .hero-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(4rem, 14vw, 12rem);
+      font-weight: 400;
+      line-height: 0.95;
+      color: var(--warm-white);
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 4px 40px rgba(74,44,26,0.6), 0 2px 0 rgba(0,0,0,0.2);
+      max-width: 100%;
+    }
+
+    .hero-title .title-and {
+      display: block;
+      font-size: clamp(2.8rem, 10vw, 8rem);
+      color: var(--gold
